@@ -8,7 +8,11 @@ export default async function DashboardPage() {
 
   if (!user) {
     redirect('/auth/sign-in')
-  }
+  } const { data: profile } = await supabase
+    .from('profiles')
+    .select('full_name, email')
+    .eq('user_id', user.id)
+    .maybeSingle()
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="flex min-h-screen">
@@ -151,7 +155,21 @@ export default async function DashboardPage() {
               </div>
             </div>
 
-            <footer id="account" className="mt-8 text-center text-xs text-slate-400">
+            <section id="account" className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="text-xl font-bold">My account</h3>
+              <div className="mt-4 space-y-2 text-sm text-slate-600">
+                <p>
+                  <span className="font-semibold">Name: </span>
+                  {profile?.full_name || 'Name not provided'}
+                </p>
+                <p>
+                  <span className="font-semibold">Email: </span>
+                  {profile?.email || user.email}
+                </p>
+              </div>
+            </section>
+
+            <footer className="mt-8 text-center text-xs text-slate-400">
               © {new Date().getFullYear()} Epixs. See • Analyse • Discover.
             </footer>
           </div>
